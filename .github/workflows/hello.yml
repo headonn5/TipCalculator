@@ -1,0 +1,28 @@
+name: Hello CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from Linux"
+
+  inspect-mac:
+    needs: hello-linux
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: ls -la
+
+      - name: Which Xcode is installed?
+        run: xcodebuild -version
+
+      - name: Available simulators
+        run: xcrun simctl list devices available
